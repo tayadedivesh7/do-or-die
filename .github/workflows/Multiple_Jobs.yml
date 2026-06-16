@@ -1,19 +1,27 @@
-name: Exercise 3 - Parallel Jobs
+name: Exercise 4 - Sequential Jobs
 
 on: push
 
 jobs:
-  job-one:
+  setup:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "This is Job 1"
+      - run: echo "Setting up environment..."
 
-  job-two:
+  build:
+    needs: setup
     runs-on: ubuntu-latest
     steps:
-      - run: echo "This is Job 2"
+      - run: echo "Building application..."
 
-  job-three:
+  test:
+    needs: build
     runs-on: ubuntu-latest
     steps:
-      - run: echo "This is Job 3"
+      - run: echo "Running tests..."
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploying..."
