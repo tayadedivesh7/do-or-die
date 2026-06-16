@@ -1,0 +1,19 @@
+name: Exercise 3 - Parallel Jobs
+
+on: push
+
+jobs:
+  job-one:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This is Job 1"
+
+  job-two:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This is Job 2"
+
+  job-three:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This is Job 3"
